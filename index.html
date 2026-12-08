@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lumina 3D Gallery — An immersive, futuristic 3D image gallery built with vanilla HTML, CSS, and JavaScript.">
+  <title>Lumina 3D Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Page Load Intro Overlay -->
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading Lumina 3D Gallery">
+    <div class="loader-content">
+      <div class="loader-ring" aria-hidden="true">
+        <span class="loader-ring-inner"></span>
+      </div>
+      <p class="loader-text">Lumina 3D</p>
+    </div>
+  </div>
+
+  <!-- Ambient Animated Background & Cursor Spotlight -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-mesh"></div>
+    <div id="cursor-spotlight" class="cursor-spotlight"></div>
+    <div class="neon-orb orb-1" data-parallax="0.12"></div>
+    <div class="neon-orb orb-2" data-parallax="-0.18"></div>
+    <div class="neon-orb orb-3" data-parallax="0.09"></div>
+  </div>
+
+  <!-- Glassmorphism Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Lumina 3D Gallery Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </span>
+        <span class="brand-name">Lumina 3D</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#featured" class="nav-link">Featured</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+      </nav>
+
+      <button
+        id="theme-toggle"
+        class="theme-toggle glass-btn magnetic-btn"
+        type="button"
+        aria-label="Toggle dark or light theme"
+        aria-pressed="false"
+        title="Toggle theme (T)"
+      >
+        <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon-mask">
+            <rect x="0" y="0" width="100%" height="100%" fill="white"></rect>
+            <circle class="moon-cutout" cx="18" cy="6" r="6" fill="black"></circle>
+          </mask>
+          <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"></circle>
+          <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </g>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge glass-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Interactive Spatial Exhibition</span>
+          </div>
+          <h1 id="hero-title" class="hero-title" aria-label="Lumina 3D Gallery">
+            Lumina 3D Gallery
+          </h1>
+          <p class="hero-tagline">
+            Step into a luminous visual dimension where curated photography meets fluid 3D perspective, reactive light, and tactile motion.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" id="explore-btn" class="btn-primary magnetic-btn" aria-label="Explore Gallery section">
+              <span>Explore Gallery</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+            <a href="#featured" class="btn-secondary glass-btn magnetic-btn" aria-label="Jump to 3D Coverflow Showcase">
+              <span>3D Showcase</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Interactive 3D stacked preview cards">
+          <div id="hero-stack" class="hero-stack">
+            <!-- 5 Floating 3D Cards populated via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 3D Coverflow Carousel Section -->
+    <section id="featured" class="coverflow-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Featured Perspective</span>
+          <h2 class="section-title">3D Coverflow Showcase</h2>
+          <p class="section-subtitle">
+            Drag, swipe, or use arrow keys to rotate through featured frames. Hover to pause autoplay.
+          </p>
+        </div>
+
+        <div
+          id="coverflow-wrapper"
+          class="coverflow-wrapper"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured 3D Coverflow Image Carousel"
+        >
+          <div id="coverflow-stage" class="coverflow-stage">
+            <!-- Coverflow items populated via JavaScript -->
+          </div>
+
+          <div class="coverflow-controls">
+            <button
+              id="coverflow-prev"
+              class="carousel-btn glass-btn magnetic-btn"
+              type="button"
+              aria-label="Previous featured image"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="coverflow-meta">
+              <span id="coverflow-category" class="coverflow-category">Nature</span>
+              <h3 id="coverflow-title" class="coverflow-title">Boreal Aurora Horizon</h3>
+              <div id="coverflow-dots" class="coverflow-dots" role="tablist" aria-label="Select featured slide"></div>
+            </div>
+
+            <button
+              id="coverflow-next"
+              class="carousel-btn glass-btn magnetic-btn"
+              type="button"
+              aria-label="Next featured image"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Gallery Grid Section -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="gallery-header">
+          <div>
+            <span class="section-eyebrow">Curated Collection</span>
+            <h2 class="section-title">Explore the Gallery</h2>
+          </div>
+          <p id="gallery-count" class="gallery-count glass-pill" aria-live="polite">
+            Showing 18 images
+          </p>
+        </div>
+
+        <div class="gallery-controls glass-panel">
+          <div class="filter-group" role="group" aria-label="Filter gallery by category">
+            <button class="filter-btn magnetic-btn is-active" type="button" data-category="All" aria-pressed="true">All</button>
+            <button class="filter-btn magnetic-btn" type="button" data-category="Nature" aria-pressed="false">Nature</button>
+            <button class="filter-btn magnetic-btn" type="button" data-category="City" aria-pressed="false">City</button>
+            <button class="filter-btn magnetic-btn" type="button" data-category="Animals" aria-pressed="false">Animals</button>
+            <button class="filter-btn magnetic-btn" type="button" data-category="Technology" aria-pressed="false">Technology</button>
+          </div>
+
+          <div class="search-box">
+            <label for="search-input" class="visually-hidden">Search gallery images</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search titles or categories..."
+              autocomplete="off"
+              aria-label="Search gallery images by title or category"
+            >
+            <button
+              id="clear-search"
+              class="clear-search-btn"
+              type="button"
+              aria-label="Clear search query"
+              hidden
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid" aria-live="polite">
+          <!-- 18 Gallery cards rendered via JavaScript -->
+        </div>
+
+        <div id="empty-state" class="empty-state glass-panel" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h3>No matching visuals found</h3>
+          <p>Try a different search term or switch back to all categories.</p>
+          <button id="reset-filters" class="btn-primary magnetic-btn" type="button">
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-author">Mayur Karkare</p>
+      <p class="footer-note">Built with HTML, CSS and JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Floating Button -->
+  <button
+    id="back-to-top"
+    class="back-to-top glass-btn magnetic-btn"
+    type="button"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Immersive 3D Lightbox Modal -->
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div id="lightbox-backdrop" class="lightbox-backdrop"></div>
+
+    <div class="lightbox-container">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter glass-pill">1 / 18</span>
+        <div class="lightbox-top-actions">
+          <button
+            id="lightbox-zoom-btn"
+            class="lightbox-icon-btn glass-btn"
+            type="button"
+            aria-label="Toggle image zoom"
+            title="Zoom in or out (Z)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="11" y1="8" x2="11" y2="14"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </button>
+          <button
+            id="lightbox-close"
+            class="lightbox-icon-btn glass-btn"
+            type="button"
+            aria-label="Close lightbox"
+            title="Close (Esc)"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button
+          id="lightbox-prev"
+          class="lightbox-nav-btn lightbox-prev glass-btn"
+          type="button"
+          aria-label="Previous image"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div id="lightbox-media-wrapper" class="lightbox-media-wrapper">
+          <div id="lightbox-frame" class="lightbox-frame">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="" draggable="false">
+            <div id="lightbox-fallback" class="lightbox-fallback" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <p>Preview unavailable</p>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="lightbox-next"
+          class="lightbox-nav-btn lightbox-next glass-btn"
+          type="button"
+          aria-label="Next image"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lightbox-caption glass-panel">
+        <span id="lightbox-category" class="lightbox-badge"></span>
+        <h2 id="lightbox-title" class="lightbox-title"></h2>
+        <p class="lightbox-hint">Click image to zoom &bull; Drag to pan when zoomed</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
